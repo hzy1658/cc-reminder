@@ -25,7 +25,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cc-reminder.git
+git clone https://github.com/hzy1658/cc-reminder.git
 cd cc-reminder
 npm install
 ```
