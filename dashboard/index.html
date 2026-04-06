@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CC Reminder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────── -->
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <div class="logo">
+        <span class="logo-icon">🐙</span>
+        <span class="logo-text">CC Reminder</span>
+      </div>
+      <div id="ws-dot" class="ws-dot" title="连接状态"></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" id="btn-home" onclick="showHome()">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z"/></svg>
+        首页概览
+      </button>
+    </nav>
+
+    <div class="sidebar-section-label">项目</div>
+    <div id="project-list"></div>
+  </aside>
+
+  <!-- ── Main ────────────────────────────────────────��────────── -->
+  <main id="main">
+
+    <!-- Home view -->
+    <div id="view-home">
+      <div class="page-title">概览</div>
+
+      <!-- Stat cards -->
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">总会话</div>
+          <div class="stat-value" id="s-sessions">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">总 Token</div>
+          <div class="stat-value" id="s-tokens">���</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">缓存命中率</div>
+          <div class="stat-value" id="s-cache">—</div>
+        </div>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="card">
+        <div class="card-title">活跃热力图 <span class="card-sub">近一年</span></div>
+        <div id="heatmap-wrap"></div>
+      </div>
+
+      <!-- Token trend + Cache ring side by side -->
+      <div class="two-col">
+        <div class="card flex-1">
+          <div class="card-title">Token 消耗趋势 <span class="card-sub">近 30 天</span></div>
+          <svg id="token-chart" width="100%" height="140" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="card cache-card">
+          <div class="card-title">缓存命中率</div>
+          <div class="cache-ring-wrap">
+            <div class="cache-ring" id="cache-ring">
+              <span id="cache-pct">—</span>
+            </div>
+            <div class="cache-labels">
+              <div class="cache-label-row"><div class="dot blue"></div><span>缓存读取</span></div>
+              <div class="cache-label-row"><div class="dot gray"></div><span>新 Token</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Session detail view -->
+    <div id="view-session" class="hidden">
+      <div class="session-header">
+        <div>
+          <div class="session-id" id="d-id"></div>
+          <div class="session-meta" id="d-meta"></div>
+        </div>
+        <span class="badge" id="d-badge"></span>
+      </div>
+
+      <!-- Token summary bar -->
+      <div class="token-bar" id="d-token-bar">
+        <div class="token-item"><span class="ti-icon">⏱</span><span id="d-duration">—</span></div>
+        <div class="token-divider"></div>
+        <div class="token-item"><span class="ti-icon ti-in">↑</span><span id="d-input">—</span></div>
+        <div class="token-item"><span class="ti-icon ti-out">↓</span><span id="d-output">—</span></div>
+        <div class="token-divider"></div>
+        <div class="token-item"><span class="ti-icon">⚡</span><span id="d-cache-hit">缓存 —</span></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="chat">对话</button>
+        <button class="tab-btn" data-tab="agents">Agents</button>
+        <button class="tab-btn" data-tab="timeline">时间线</button>
+      </div>
+
+      <!-- Tab: Chat -->
+      <div class="tab-panel" id="tab-chat">
+        <div id="chat-messages">
+          <div class="chat-loading">加载对话中…</div>
+        </div>
+      </div>
+
+      <!-- Tab: Agents -->
+      <div class="tab-panel hidden" id="tab-agents">
+        <div id="agent-cards"></div>
+      </div>
+
+      <!-- Tab: Timeline -->
+      <div class="tab-panel hidden" id="tab-timeline">
+        <div id="timeline"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script src="app.js"></script>
+<div id="hm-tooltip" class="hm-tooltip hidden"></div>
+</body>
+</html>

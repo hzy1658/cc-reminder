@@ -1,0 +1,308 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  width: 160px;
+  height: 220px;
+  background: transparent;
+  overflow: hidden;
+}
+
+#root {
+  position: relative;
+  width: 160px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 16px;
+}
+
+/* ── Speech bubble ────────────────────────────────────────────────────────── */
+.bubble {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 10, 30, 0.92);
+  border: 1.5px solid rgba(139, 92, 246, 0.6);
+  border-radius: 12px;
+  padding: 7px 11px;
+  max-width: 148px;
+  min-width: 90px;
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  box-shadow: 0 4px 18px rgba(109,40,217,0.35);
+  transition: opacity 0.22s, transform 0.22s;
+  z-index: 10;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: rgba(139,92,246,0.6);
+  border-bottom: none;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: rgba(15,10,30,0.92);
+  border-bottom: none;
+  z-index: 1;
+}
+
+.bubble.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-5px);
+  pointer-events: none;
+}
+
+#bubble-icon {
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #a78bfa;
+}
+#bubble-text {
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #e9d5ff;
+}
+
+/* ── Pet container ────────────────────────────────────────────────────────── */
+#pet {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 160px;
+  height: 130px;
+  overflow: visible;
+}
+
+/* SVG decoration overlay — sits above the crab */
+#deco-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 130px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ── Original crab mascot (unchanged) ────────────────────────────────────── */
+.mascot {
+  font-family: 'Cascadia Code', 'Consolas', 'SF Mono', 'Courier New', monospace;
+  font-size: 30px;
+  line-height: 1.15;
+  color: #DA7756;
+  text-shadow:
+    0 0 12px rgba(218,119,86,0.7),
+    0 0 28px rgba(218,119,86,0.35);
+  white-space: pre;
+  text-align: center;
+  letter-spacing: 0;
+  transition: text-shadow 0.4s, color 0.4s, opacity 0.4s, transform 0.5s;
+  transform-origin: center center;
+}
+
+/* Float base animation */
+#pet {
+  animation: float 3.2s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+
+#pet:hover .mascot {
+  text-shadow:
+    0 0 16px rgba(218,119,86,0.9),
+    0 0 36px rgba(218,119,86,0.55),
+    0 0 60px rgba(218,119,86,0.25);
+  color: #E8926F;
+}
+
+/* ── SVG deco defaults: all hidden ──────────────────────────────────────── */
+.deco-zzz     { display: none; }
+.deco-hoe     { display: none; }
+.deco-dirt    { display: none; }
+.deco-exclaim { display: none; }
+.deco-sparkles { display: none; }
+
+/* ══════════════════════════════════════════════════════════════════════════ */
+/* STATE: IDLE — crab lying down, sleeping                                    */
+/* ══════════════════════════════════════════════════════════════════════════ */
+.state-idle #pet {
+  animation: float 5s ease-in-out infinite;
+}
+.state-idle .mascot {
+  color: #8B6E5A;
+  opacity: 0.7;
+  text-shadow:
+    0 0 6px rgba(139,110,90,0.35),
+    0 0 14px rgba(139,110,90,0.15);
+  /* 躺下来：旋转 85° 表示侧躺 */
+  transform: rotate(85deg) translateX(8px);
+}
+.state-idle .deco-zzz { display: block; }
+
+/* Zzz letters float up, staggered */
+.zzz { opacity: 0; }
+.z1  { animation: zzz-float 3.8s ease-in-out 0s   infinite; }
+.z2  { animation: zzz-float 3.8s ease-in-out 1.1s infinite; }
+.z3  { animation: zzz-float 3.8s ease-in-out 2.2s infinite; }
+
+@keyframes zzz-float {
+  0%   { opacity: 0;   transform: translateY(8px)  scale(0.5); }
+  14%  { opacity: 0.9; transform: translateY(0)    scale(1);   }
+  65%  { opacity: 0.5; transform: translateY(-16px) scale(1.05); }
+  100% { opacity: 0;   transform: translateY(-26px) scale(1.15); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ */
+/* STATE: WORKING — crab hoeing the ground                                    */
+/* ══════════════════════════════════════════════════════════════════════════ */
+.state-working #pet {
+  animation: work-bob 0.88s ease-in-out infinite;
+}
+@keyframes work-bob {
+  0%, 100% { transform: translateY(0); }
+  45%, 55%  { transform: translateY(4px); }
+}
+
+.state-working .mascot {
+  color: #DA7756;
+  text-shadow:
+    0 0 14px rgba(218,119,86,0.85),
+    0 0 30px rgba(218,119,86,0.45);
+}
+.state-working .deco-hoe  { display: block; }
+.state-working .deco-dirt { display: block; }
+
+/* Hoe swings: pivot at top of handle (118, 58) */
+.state-working #hoe-group {
+  animation: hoe-swing 0.88s cubic-bezier(0.4,0,0.55,1) infinite;
+  transform-origin: 118px 58px;
+}
+@keyframes hoe-swing {
+  0%   { transform: rotate(-40deg); }
+  42%  { transform: rotate(20deg);  }
+  56%  { transform: rotate(20deg);  }
+  100% { transform: rotate(-40deg); }
+}
+
+/* Dirt flies at impact */
+.state-working .dirt { animation: dirt-fly 0.88s ease-out infinite; }
+.state-working .d1   { animation-delay: 0.32s; }
+.state-working .d2   { animation-delay: 0.44s; }
+.state-working .d3   { animation-delay: 0.54s; }
+
+@keyframes dirt-fly {
+  0%   { opacity: 0; transform: translate(0,0)         scale(0); }
+  18%  { opacity: 1; transform: translate(-5px,-10px)  scale(1); }
+  100% { opacity: 0; transform: translate(-18px,-32px) scale(0.3); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ */
+/* STATE: WAITING — needs auth, exclamation pops from head                    */
+/* ══════════════════════════════════════════════════════════════════════════ */
+.state-waiting #pet {
+  animation: pulse-attention 0.9s ease-in-out infinite;
+}
+@keyframes pulse-attention {
+  0%, 100% { transform: translateY(0)  scale(1);    }
+  30%       { transform: translateY(-5px) scale(1.08); }
+  70%       { transform: translateY(2px)  scale(0.96); }
+}
+
+.state-waiting .mascot {
+  color: #FBBF24;
+  text-shadow:
+    0 0 14px rgba(251,191,36,0.9),
+    0 0 32px rgba(251,191,36,0.55),
+    0 0 56px rgba(251,191,36,0.25);
+}
+.state-waiting .deco-exclaim { display: block; }
+
+/* Exclamation pops in → holds → pops out, loops */
+.state-waiting .deco-exclaim {
+  animation: exclaim-pop 2.2s ease-in-out infinite;
+  transform-origin: 80px 33px;
+}
+@keyframes exclaim-pop {
+  0%        { transform: scale(0.2) translateY(4px); opacity: 0; }
+  12%       { transform: scale(1.35) translateY(-2px); opacity: 1; }
+  24%       { transform: scale(0.88) translateY(1px); }
+  34%       { transform: scale(1.06); }
+  44%, 74%  { transform: scale(1); opacity: 1; }
+  88%       { transform: scale(1.1); opacity: 1; }
+  100%      { transform: scale(0.2) translateY(4px); opacity: 0; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ */
+/* STATE: CELEBRATING                                                         */
+/* ══════════════════════════════════════════════════════════════════════════ */
+.state-celebrating #pet {
+  animation: float 3.2s ease-in-out infinite;
+}
+.state-celebrating .mascot {
+  color: #34D399;
+  text-shadow:
+    0 0 14px rgba(52,211,153,0.9),
+    0 0 30px rgba(52,211,153,0.55),
+    0 0 60px rgba(52,211,153,0.3);
+}
+.state-celebrating .deco-sparkles { display: block; }
+
+/* Celebrate bounce burst (triggered separately via .celebrating class) */
+.celebrating #pet {
+  animation: celebrate 0.45s ease-in-out 4;
+}
+@keyframes celebrate {
+  0%   { transform: translateY(0)   scale(1); }
+  30%  { transform: translateY(-18px) scale(1.12); }
+  60%  { transform: translateY(-8px)  scale(1.06); }
+  100% { transform: translateY(0)   scale(1); }
+}
+
+/* Sparkle stars spin */
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sp1 { animation: sparkle-spin 0.72s linear 0s    infinite; }
+.sp2 { animation: sparkle-spin 1.00s linear 0.15s infinite; }
+.sp3 { animation: sparkle-spin 0.66s linear 0.07s infinite; }
+.sp4 { animation: sparkle-spin 0.88s linear 0.28s infinite; }
+
+@keyframes sparkle-spin {
+  0%   { transform: rotate(0deg)   scale(0.7); opacity: 0.6; }
+  50%  { transform: rotate(180deg) scale(1.35); opacity: 1;  }
+  100% { transform: rotate(360deg) scale(0.7); opacity: 0.6; }
+}
+
+/* ── Drag cursor ──────────────────────────────────────────────────────────── */
+body.dragging { cursor: grabbing !important; }
+body.dragging * { cursor: grabbing !important; }

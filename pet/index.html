@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>CC Pet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root">
+    <!-- Speech bubble -->
+    <div id="bubble" class="bubble hidden">
+      <span id="bubble-icon">✦</span>
+      <span id="bubble-text"></span>
+    </div>
+
+    <!-- Claude Code mascot in Unicode block art (保持原样) -->
+    <div id="pet" title="点击查看任务看板">
+      <!-- SVG decoration overlay -->
+      <svg id="deco-svg" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Zzz (idle: sleeping) -->
+        <g class="deco-zzz">
+          <text class="zzz z1" x="104" y="52" font-size="13" font-family="Georgia,serif" font-weight="bold" font-style="italic" fill="#8BAFC8">z</text>
+          <text class="zzz z2" x="116" y="36" font-size="17" font-family="Georgia,serif" font-weight="bold" font-style="italic" fill="#8BAFC8">z</text>
+          <text class="zzz z3" x="126" y="18" font-size="21" font-family="Georgia,serif" font-weight="bold" font-style="italic" fill="#8BAFC8">Z</text>
+        </g>
+
+        <!-- Hoe + dirt (working: hoeing) -->
+        <g class="deco-hoe" id="hoe-group">
+          <!-- Wooden handle -->
+          <line x1="118" y1="58" x2="148" y2="118" stroke="#7C4A1E" stroke-width="5" stroke-linecap="round"/>
+          <!-- Handle grain -->
+          <line x1="118" y1="58" x2="148" y2="118" stroke="#A0622E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,7" opacity="0.55"/>
+          <!-- Blade -->
+          <rect x="136" y="109" width="22" height="9" rx="3" fill="#6B7280" transform="rotate(-18,147,113)"/>
+          <line x1="137" y1="109" x2="158" y2="103" stroke="#D1D5DB" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+        </g>
+
+        <!-- Dirt particles (working) -->
+        <g class="deco-dirt">
+          <circle class="dirt d1" cx="148" cy="112" r="4" fill="#92400E"/>
+          <circle class="dirt d2" cx="140" cy="104" r="3" fill="#B45309"/>
+          <circle class="dirt d3" cx="154" cy="100" r="2.5" fill="#78350F"/>
+        </g>
+
+        <!-- Exclamation bubble (waiting: needs auth) -->
+        <g class="deco-exclaim">
+          <circle cx="80" cy="12" r="13" fill="#FBBF24"/>
+          <circle cx="80" cy="12" r="13" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="80" y="19" text-anchor="middle" font-size="18" font-weight="900"
+                fill="#78350F" font-family="Arial,Helvetica,sans-serif">!</text>
+          <path d="M73 24 L80 33 L87 24 Z" fill="#FBBF24"/>
+        </g>
+
+        <!-- Sparkles (celebrating) -->
+        <g class="deco-sparkles">
+          <g class="sparkle sp1" transform="translate(18,30)">
+            <path d="M0,-8 1.5,-1.5 8,0 1.5,1.5 0,8 -1.5,1.5 -8,0 -1.5,-1.5Z" fill="#34D399"/>
+          </g>
+          <g class="sparkle sp2" transform="translate(142,36)">
+            <path d="M0,-6 1,-1 6,0 1,1 0,6 -1,1 -6,0 -1,-1Z" fill="#6EE7B7"/>
+          </g>
+          <g class="sparkle sp3" transform="translate(22,85)">
+            <path d="M0,-5 1,-1 5,0 1,1 0,5 -1,1 -5,0 -1,-1Z" fill="#34D399"/>
+          </g>
+          <g class="sparkle sp4" transform="translate(138,82)">
+            <path d="M0,-7 1.4,-1.4 7,0 1.4,1.4 0,7 -1.4,1.4 -7,0 -1.4,-1.4Z" fill="#A7F3D0"/>
+          </g>
+        </g>
+
+      </svg>
+
+      <!-- 原始小螃蟹，保持不变 -->
+      <pre id="mascot" class="mascot">▐▛███▜▌
+▝▜█████▛▘
+  ▘▘ ▝▝  </pre>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
